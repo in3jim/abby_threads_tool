@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Abby 專屬｜Threads 轉介紹文案與剪輯指令產生器（手機極簡版）</title>
+  <title>Abby 專屬｜Threads 轉介紹產生器</title>
 
   <!-- iOS / Android 手機「加入主畫面」原生 App 體驗設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34' font-family='sans-serif' font-weight='bold' fill='white'%3EA%3C/text%3E%3C/svg%3E">
 
   <style>
-    /* ===== 設計系統變數（手機極簡、高對比、好點擊） ===== */
+    /* ===== 設計系統變數（手機優先、高對比、圓角卡片） ===== */
     :root {
       --bg: #F1F5F9;
       --card: #FFFFFF;
@@ -59,10 +59,10 @@
       color: var(--text-main);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 112px; /* 預留底部雙按鈕空間 */
+      padding-bottom: 112px; /* 預留底部固定雙按鈕高度 */
     }
 
-    /* ===== 頂部標題列 ===== */
+    /* ===== 頂部標題與工具列 ===== */
     .top-header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
@@ -76,13 +76,6 @@
       max-width: 680px;
       margin: 0 auto;
       padding: 14px 16px;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
     }
 
     .app-title {
@@ -99,27 +92,25 @@
     }
 
     .header-utils {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-top: 10px;
     }
 
     .util-btn {
-      flex: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
       padding: 9px 10px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
-      background: #F8FAFC;
-      color: var(--text-main);
       cursor: pointer;
       font-family: inherit;
-      transition: background 0.15s, transform 0.1s;
+      transition: transform 0.1s, opacity 0.15s;
     }
 
     .util-btn:active {
@@ -138,36 +129,14 @@
       color: #BE123C;
     }
 
-    .reset-link-wrap {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 10px;
-    }
-
-    .reset-link-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-decoration: underline;
-      cursor: pointer;
-      padding: 4px 6px;
-      font-family: inherit;
-    }
-
-    .reset-link-btn:active {
-      color: var(--danger-text);
-    }
-
-    /* ===== 主容器（單欄手機優先） ===== */
+    /* ===== 主內容容器 ===== */
     .container {
       max-width: 680px;
       margin: 0 auto;
       padding: 14px 14px 20px;
     }
 
-    /* ===== 卡片設計 ===== */
+    /* ===== 卡片樣式 ===== */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -211,7 +180,6 @@
       justify-content: space-between;
       cursor: pointer;
       user-select: none;
-      margin-bottom: 0;
     }
 
     .collapsible-body {
@@ -225,15 +193,16 @@
     }
 
     .collapse-arrow {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-muted);
       padding: 4px 8px;
       border-radius: 8px;
       background: #F1F5F9;
+      white-space: nowrap;
     }
 
-    /* ===== 表單控制項 ===== */
+    /* ===== 表單元素 ===== */
     .form-group {
       margin-bottom: 14px;
     }
@@ -274,7 +243,7 @@
     textarea {
       width: 100%;
       padding: 12px 13px;
-      font-size: 1rem; /* 16px 防止 iOS 自動放大 */
+      font-size: 1rem; /* 16px 避免 iOS 自動放大 */
       font-family: inherit;
       color: var(--text-main);
       background: #FFFFFF;
@@ -292,7 +261,7 @@
 
     textarea {
       resize: vertical;
-      min-height: 86px;
+      min-height: 84px;
       line-height: 1.5;
     }
 
@@ -302,7 +271,29 @@
       margin-top: 5px;
     }
 
-    /* ===== 大面積好點擊按鈕組 ===== */
+    .reset-link-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .reset-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 6px;
+      font-family: inherit;
+    }
+
+    .reset-link-btn:active {
+      color: var(--danger-text);
+    }
+
+    /* ===== 點選按鈕組 ===== */
     .pill-group {
       display: flex;
       flex-wrap: wrap;
@@ -312,12 +303,12 @@
     .pill-btn {
       flex: 1 1 auto;
       min-height: 44px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
       background: #FFFFFF;
       color: var(--text-sub);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -339,7 +330,7 @@
       box-shadow: 0 0 0 1px var(--emerald);
     }
 
-    /* 客群大卡片 */
+    /* 客群大按鈕 */
     .audience-stack {
       display: grid;
       grid-template-columns: 1fr;
@@ -388,7 +379,7 @@
       opacity: 1;
     }
 
-    /* 核取方塊大按鈕 */
+    /* 核取方塊大卡片 */
     .check-card {
       display: flex;
       align-items: flex-start;
@@ -437,7 +428,7 @@
       display: none !important;
     }
 
-    /* ===== 防呆與紅線警示 ===== */
+    /* ===== 防呆與退費紅線警告 ===== */
     .redline-banner {
       display: none;
       background: var(--danger-bg);
@@ -496,7 +487,6 @@
       display: block;
     }
 
-    /* 影片參數區隔 */
     .video-section-divider {
       margin: 16px 0 12px;
       padding-top: 14px;
@@ -509,7 +499,7 @@
       gap: 6px;
     }
 
-    /* ===== 可收合預覽區 ===== */
+    /* ===== 可收合指令預覽區 ===== */
     .preview-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -555,7 +545,7 @@
       padding: 12px;
     }
 
-    /* ===== 底部固定雙大按鈕列 ===== */
+    /* ===== 底部固定雙按鈕操作列 ===== */
     .sticky-footer {
       position: fixed;
       bottom: 0;
@@ -588,7 +578,7 @@
       color: #FFFFFF;
       font-family: inherit;
       cursor: pointer;
-      transition: transform 0.1s, opacity 0.15s;
+      transition: transform 0.1s, background 0.15s;
     }
 
     .big-copy-btn:active {
@@ -614,12 +604,11 @@
     .btn-main-label {
       font-size: 0.94rem;
       font-weight: 800;
-      letter-spacing: 0.01em;
     }
 
     .btn-sub-label {
       font-size: 0.7rem;
-      opacity: 0.9;
+      opacity: 0.92;
       margin-top: 2px;
       font-weight: 500;
     }
@@ -728,13 +717,13 @@
 </head>
 <body>
 
-  <!-- Toast 通知 -->
+  <!-- 浮動 Toast 通知 -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- 防呆確認 Modal -->
   <div id="guardModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <div class="modal-title" id="modalTitle">⚠️ 防呆提醒</div>
+      <div class="modal-title" id="modalTitle">⚠️ 複製前防呆提醒</div>
       <div class="modal-body" id="modalBody"></div>
       <div class="modal-actions">
         <button type="button" class="modal-btn" id="modalBackBtn">回去修改</button>
@@ -743,15 +732,11 @@
     </div>
   </div>
 
-  <!-- 頂部標題列 -->
+  <!-- 頂部工具列 -->
   <header class="top-header">
     <div class="header-inner">
-      <div class="header-top">
-        <div>
-          <h1 class="app-title">Abby 專屬｜Threads 轉介紹產生器</h1>
-          <p class="app-subtitle">免上傳檔案・手機點一點就能複製給 AI</p>
-        </div>
-      </div>
+      <h1 class="app-title">Abby 專屬｜Threads 轉介紹產生器</h1>
+      <p class="app-subtitle">手機極簡免附檔版・內建防退費紅線</p>
       <div class="header-utils">
         <button type="button" class="util-btn sample" id="btnLoadSample">💡 載入範例</button>
         <button type="button" class="util-btn clear-btn" id="btnClearStudent">🗑️ 清空學員資料</button>
@@ -761,16 +746,16 @@
 
   <main class="container">
 
-    <!-- Card 0：顧問固定設定（可收合、自動記憶） -->
+    <!-- 區塊一：顧問固定設定（自動記憶，可收合） -->
     <section class="card" id="cardSettings">
       <div class="collapsible-header" id="toggleSettings">
-        <h2 class="card-title">⚙️ 顧問固定設定（填一次自動記住）</h2>
+        <h2 class="card-title">一、顧問固定設定（自動記憶）</h2>
         <span class="collapse-arrow" id="settingsArrow">收合 ▲</span>
       </div>
       <div class="collapsible-body">
         <div class="form-row-2">
           <div class="form-group">
-            <label class="field-label" for="consultantName">顧問名稱 <span class="req">*</span></label>
+            <label class="field-label" for="consultantName">課程顧問稱呼 <span class="req">*</span></label>
             <input type="text" id="consultantName" value="Abby" placeholder="Abby">
           </div>
           <div class="form-group">
@@ -786,7 +771,12 @@
             <button type="button" class="pill-btn" data-value="5,000 ~ 10,000 元">5,000 ~ 10,000 元</button>
             <button type="button" class="pill-btn" data-value="custom">自訂活動金額／方案</button>
           </div>
-          <input type="text" id="customBonusInput" class="hidden" style="margin-top: 8px;" placeholder="例：6,000 元現金＋2 堂贈課（依當月活動）">
+          <input type="text" id="customBonusInput" class="hidden" style="margin-top: 8px;" placeholder="例：6,000元現金＋2堂贈課">
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="bonusRule">獎金領取規則</label>
+          <input type="text" id="bonusRule" value="朋友透過連結報名、上完 Demo 課並正式購課後，分享者通知 TutorABC 即可領取獎金">
         </div>
 
         <div class="form-group">
@@ -800,26 +790,26 @@
       </div>
     </section>
 
-    <!-- Card 1：選客群與學員基本資料 -->
+    <!-- 區塊二：本次學員背景與客群定位 -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">1️⃣ 選客群與學員基本資料</h2>
-        <span class="badge-saved">100% 留存在手機</span>
+        <h2 class="card-title">二、本次學員背景與客群定位</h2>
+        <span class="badge-saved">資料僅留存手機</span>
       </div>
 
       <div class="form-group">
-        <label class="field-label">目標客群（點選會自動切換範例提示）<span class="req">*</span></label>
+        <label class="field-label">目標客群（切換自動更新下方範例提示）<span class="req">*</span></label>
         <div class="audience-stack" id="audienceGroup">
           <button type="button" class="audience-btn active" data-value="beginner">
-            <span class="audience-main">🌱 零基礎（日常對話）</span>
+            <span class="audience-main">🌱 零基礎／日常對話</span>
             <span class="audience-check">✓</span>
           </button>
           <button type="button" class="audience-btn" data-value="executive">
-            <span class="audience-main">💼 高階主管／上班族（外派高薪）</span>
+            <span class="audience-main">💼 高階主管／上班族</span>
             <span class="audience-check">✓</span>
           </button>
           <button type="button" class="audience-btn" data-value="kids">
-            <span class="audience-main">🧸 兒童（父母想讓小孩超前）</span>
+            <span class="audience-main">🧸 兒童／家長</span>
             <span class="audience-check">✓</span>
           </button>
         </div>
@@ -827,7 +817,7 @@
 
       <div class="form-row-2">
         <div class="form-group">
-          <label class="field-label" for="studentName">學員暱稱 <span class="opt">(選填)</span></label>
+          <label class="field-label" for="studentName">學員稱呼／暱稱 <span class="opt">(選填)</span></label>
           <input type="text" id="studentName" placeholder="例：Kevin / 小明媽">
         </div>
         <div class="form-group">
@@ -842,24 +832,33 @@
       </div>
 
       <div class="form-group">
-        <label class="field-label" for="studyDuration">實際上課時間／堂數 <span class="req">*</span></label>
-        <input type="text" id="studyDuration" placeholder="例：上了 10 個月、約 80 堂">
-        <div class="helper-note">⚠️ 如實填寫，避免誇大造成退費風險</div>
+        <label class="field-label" for="studyDuration">實際已上課時間／堂數 <span class="req">*</span></label>
+        <input type="text" id="studyDuration" placeholder="例：上了 10 個月、每週 2 堂（共約 80 堂）">
+        <div class="helper-note">⚠️ 如實填寫，避免誇大短期效果造成退費風險</div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">邀約私訊語氣</label>
+        <div class="pill-group" id="toneGroup">
+          <button type="button" class="pill-btn active" data-value="熟客像朋友（輕鬆自然）">熟客像朋友（輕鬆自然）</button>
+          <button type="button" class="pill-btn" data-value="專業禮貌親切（適合較少互動的學員）">專業禮貌親切（較少互動）</button>
+          <button type="button" class="pill-btn" data-value="活潑熱情（適合年輕族群／家長）">活潑熱情（年輕／家長）</button>
+        </div>
       </div>
     </section>
 
-    <!-- Card 2：填寫真實故事 -->
+    <!-- 區塊三：真實故事核心素材（嚴格 4 個不重複輸入欄位） -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">2️⃣ 填寫真實故事（支援手機語音輸入）</h2>
+        <h2 class="card-title">三、真實故事核心素材</h2>
       </div>
 
-      <!-- 退費紅線即時警告橫幅 -->
+      <!-- 退費紅線即時偵測警告卡 -->
       <div class="redline-banner" id="redlineBanner">
         <div class="redline-head">🚨 偵測到高退費風險字眼！</div>
         <div class="redline-chips" id="redlineChips"></div>
         <div class="redline-text" id="redlineMsg">
-          誇大短期速成容易導致客人時間到要求退費，影響三年績效，建議改成描述真實累積過程！
+          誇大短期速成容易導致客人時間到要求退費，影響三年內業績，建議改寫為「真實累積與克服過程」！
         </div>
       </div>
 
@@ -867,59 +866,50 @@
         <label class="field-label">主打切角（一篇只講一件事）<span class="req">*</span></label>
         <div class="pill-group" id="angleGroup">
           <button type="button" class="pill-btn active" data-value="前後對比（成績/薪水/能力）">📊 前後對比（成績/薪水/能力）</button>
-          <button type="button" class="pill-btn" data-value="上課衝突與化解（老師因材施教）">🤝 上課衝突與化解（老師因材施教）</button>
-          <button type="button" class="pill-btn" data-value="心理問題克服（不敢開口）">💪 心理問題克服（不敢開口）</button>
-          <button type="button" class="pill-btn" data-value="意想不到的好處（交友/外派等）">✨ 意想不到的好處（交友/外派等）</button>
+          <button type="button" class="pill-btn" data-value="衝突與化解（老師因材施教）">🤝 衝突與化解（老師因材施教）</button>
+          <button type="button" class="pill-btn" data-value="心理問題克服">💪 心理問題克服</button>
+          <button type="button" class="pill-btn" data-value="意想不到的好處">✨ 意想不到的好處</button>
         </div>
       </div>
 
+      <!-- 欄位 1：痛點 -->
       <div class="form-group">
-        <label class="field-label" for="painPoint">原本的痛點／卡關點 <span class="req">*</span></label>
+        <label class="field-label" for="painPoint">1. 上課前的具體痛點／卡關點 <span class="req">*</span></label>
         <textarea id="painPoint" placeholder=""></textarea>
-        <div class="amber-tip" id="painTip">💡 內容還太短（未滿 10 字），補上一個具體生活場景，AI 才不會寫成空洞業配文喔！</div>
+        <div class="amber-tip" id="painTip">💡 目前未滿 10 字，建議補上一個具體生活或職場場景，AI 寫出來才不會像業配文喔！</div>
       </div>
 
+      <!-- 欄位 2：關鍵轉折（僅出現一次） -->
       <div class="form-group">
-        <label class="field-label" for="turningPoint">關鍵轉折／老師怎麼幫的 <span class="req">*</span></label>
+        <label class="field-label" for="turningPoint">2. 關鍵轉折／老師怎麼幫的 <span class="req">*</span></label>
         <textarea id="turningPoint" placeholder=""></textarea>
-        <div class="amber-tip" id="turnTip">💡 補上老師的一個小動作或引導方式，故事會真實很多！</div>
       </div>
 
+      <!-- 欄位 3：真實改變（僅出現一次） -->
       <div class="form-group">
-        <label class="field-label" for="realChange">現在的真實改變與收穫 <span class="req">*</span></label>
+        <label class="field-label" for="realChange">3. 現在的真實改變與收穫 <span class="req">*</span></label>
         <textarea id="realChange" placeholder=""></textarea>
-        <div class="amber-tip" id="changeTip">💡 內容還太短（未滿 10 字），補上具體變化或真實數據更有說服力！</div>
+        <div class="amber-tip" id="changeTip">💡 目前未滿 10 字，建議補上具體變化或真實數據更有說服力！</div>
       </div>
 
+      <!-- 欄位 4：困難或限制 -->
       <div class="form-group">
-        <label class="field-label" for="turningPoint">關鍵轉折／老師怎麼幫的 <span class="req">*</span></label>
-        <textarea id="turningPoint" placeholder=""></textarea>
-        <div class="amber-tip" id="turnTip">💡 補上老師的一個小動作或引導方式，故事會真實很多！</div>
-      </div>
-
-      <div class="form-group">
-        <label class="field-label" for="realChange">現在的真實改變與收穫 <span class="req">*</span></label>
-        <textarea id="realChange" placeholder=""></textarea>
-        <div class="amber-tip" id="changeTip">💡 內容還太短（未滿 8 字），補上具體變化或真實數據更有說服力！</div>
-      </div>
-
-      <div class="form-group">
-        <label class="field-label" for="realLimit">遇過的真實困難或限制 <span class="opt">(推薦填寫)</span></label>
+        <label class="field-label" for="realLimit">4. 真實遇過的困難或學習限制 <span class="opt">(防退費護城河・建議填寫)</span></label>
         <textarea id="realLimit" style="min-height: 70px;" placeholder=""></textarea>
       </div>
     </section>
 
-    <!-- Card 3：視覺素材與 AI 剪輯參數 -->
+    <!-- 區塊四：視覺素材與剪輯參數 -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">3️⃣ 視覺素材與 AI 剪輯參數（全用點的）</h2>
+        <h2 class="card-title">四、視覺素材與剪輯參數</h2>
       </div>
 
       <div class="form-group">
         <label class="field-label">預計搭配形式</label>
         <div class="pill-group" id="mediaFormatGroup">
-          <button type="button" class="pill-btn active" data-value="圖片與影片皆可（請 AI 給最佳搭配建議）">圖片與影片皆可</button>
-          <button type="button" class="pill-btn" data-value="純圖片（2 張前後對比或紀錄截圖）">純圖片</button>
+          <button type="button" class="pill-btn active" data-value="圖片與影片皆可（AI 給建議）">圖片與影片皆可（AI 給建議）</button>
+          <button type="button" class="pill-btn" data-value="純圖片">純圖片</button>
           <button type="button" class="pill-btn" data-value="20 秒短影片">20 秒短影片</button>
         </div>
       </div>
@@ -928,82 +918,67 @@
         <label class="check-card">
           <input type="checkbox" id="needStudentImages">
           <div>
-            <div class="check-title">需要學員自備對比圖</div>
-            <div class="check-sub">勾選後會在私訊中自動提醒學員附上，並貼心請他打碼個資</div>
+            <div class="check-title">學員需額外自備對比圖</div>
+            <div class="check-sub">勾選後將在私訊中主動提醒學員附上，並貼心提醒打碼個資</div>
           </div>
         </label>
-
         <div class="sub-box hidden" id="studentImageBox">
-          <div class="pill-group" id="imageChipsGroup" style="margin-bottom: 10px;">
-            <button type="button" class="pill-btn" data-chip="多益／檢定成績單">多益／檢定成績單</button>
-            <button type="button" class="pill-btn" data-chip="學校段考成績">學校段考成績</button>
-            <button type="button" class="pill-btn" data-chip="外派／錄取通知">外派／錄取通知</button>
-            <button type="button" class="pill-btn" data-chip="其他">其他</button>
-          </div>
-          <input type="text" id="otherImageInput" class="hidden" placeholder="請輸入其他對比圖名稱（例：旅遊照）">
+          <label class="field-label" for="studentImageDesc">需請學員提供的圖片說明</label>
+          <input type="text" id="studentImageDesc" placeholder="例：多益/檢定成績前後對比圖、學校段考成績單">
         </div>
       </div>
 
       <div class="form-group">
-        <label class="field-label">邀約私訊語氣</label>
-        <div class="pill-group" id="toneGroup">
-          <button type="button" class="pill-btn active" data-value="熟客像朋友">熟客像朋友</button>
-          <button type="button" class="pill-btn" data-value="專業禮貌親切">專業禮貌親切</button>
-          <button type="button" class="pill-btn" data-value="活潑熱情">活潑熱情</button>
-        </div>
+        <label class="field-label" for="videoMaterials">顧問手邊錄影素材簡述 <span class="opt">(文案分鏡與剪輯共用)</span></label>
+        <textarea id="videoMaterials" style="min-height: 70px;" placeholder="例：第 2 堂結巴停頓 15 秒，第 75 堂順暢討論簡報策略 25 秒"></textarea>
       </div>
 
-      <div class="form-group">
-        <label class="check-card">
-          <input type="checkbox" id="remindReturnLink" checked>
-          <div>
-            <div class="check-title">提醒學員發文後回傳 Threads 貼文連結</div>
-            <div class="check-sub">方便幫學員登記獎金資格，也方便 Abby 去留言互動</div>
-          </div>
-        </label>
-      </div>
-
-      <!-- 20 秒短影片 AI 剪輯參數 -->
-      <div class="video-section-divider">🎬 20 秒短影片 AI 剪輯參數（給按鈕 B 用）</div>
+      <div class="video-section-divider">🎬 20 秒短影片 AI 剪輯參數（右側綠色按鈕專用）</div>
 
       <div class="form-group">
         <label class="field-label">影片比例</label>
         <div class="pill-group" id="aspectGroup">
-          <button type="button" class="pill-btn emerald-pill active" data-value="直式 9:16（Threads 推薦）">直式 9:16（Threads 推薦）</button>
+          <button type="button" class="pill-btn emerald-pill active" data-value="直式 9:16">直式 9:16（Threads 推薦）</button>
           <button type="button" class="pill-btn emerald-pill" data-value="橫式 16:9">橫式 16:9</button>
         </div>
       </div>
 
       <div class="form-group">
-        <label class="field-label">素材結構</label>
-        <div class="pill-group" id="structureGroup">
-          <button type="button" class="pill-btn emerald-pill active" data-value="2 段式：Before 結巴 ＋ After 流暢">2 段式：Before 結巴 ＋ After 流暢</button>
-          <button type="button" class="pill-btn emerald-pill" data-value="1 段式：上課互動精華">1 段式：上課互動精華</button>
+        <label class="field-label">字幕設定</label>
+        <div class="pill-group" id="subtitleGroup">
+          <button type="button" class="pill-btn emerald-pill active" data-value="中英雙語">中英雙語</button>
+          <button type="button" class="pill-btn emerald-pill" data-value="純中文">純中文</button>
+          <button type="button" class="pill-btn emerald-pill" data-value="不上字幕">不上字幕</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">配樂風格</label>
+        <div class="pill-group" id="musicGroup">
+          <button type="button" class="pill-btn emerald-pill active" data-value="職場質感 Lo-fi">職場質感 Lo-fi</button>
+          <button type="button" class="pill-btn emerald-pill" data-value="溫馨親子">溫馨親子</button>
+          <button type="button" class="pill-btn emerald-pill" data-value="輕鬆日常">輕鬆日常</button>
         </div>
       </div>
 
       <div class="form-group">
         <label class="check-card emerald-check" style="margin-bottom: 8px;">
-          <input type="checkbox" id="autoSubtitles" checked>
-          <div>
-            <div class="check-title">自動加中英文字幕</div>
-          </div>
-        </label>
-        <label class="check-card emerald-check">
           <input type="checkbox" id="autoBlurPrivacy" checked>
           <div>
-            <div class="check-title">自動模糊打碼學員全名／介面個資</div>
+            <div class="check-title">自動打碼學員全名與帳號個資</div>
           </div>
         </label>
-      </div>
-
-      <div class="form-group">
-        <label class="field-label" for="videoMaterials">手邊錄影素材簡述 <span class="opt">(選填)</span></label>
-        <textarea id="videoMaterials" style="min-height: 68px;" placeholder="例：第 2 堂結巴 15 秒，第 75 堂順暢討論簡報 25 秒"></textarea>
+        <label class="check-card">
+          <input type="checkbox" id="remindReturnLink" checked>
+          <div>
+            <div class="check-title">提醒學員發文後務必回傳 Threads 貼文連結</div>
+            <div class="check-sub">方便登記獎金資格與第一時間確認轉介紹名單</div>
+          </div>
+        </label>
       </div>
     </section>
 
-    <!-- 可收合預覽區（預設收合，保持手機畫面清爽） -->
+    <!-- 可收合預覽區 -->
     <section class="card collapsed" id="cardPreview">
       <div class="collapsible-header" id="togglePreview">
         <h2 class="card-title">👀 預覽產出的指令內容</h2>
@@ -1020,7 +995,7 @@
 
   </main>
 
-  <!-- 底部固定雙大按鈕列 -->
+  <!-- 底部固定雙按鈕操作列 -->
   <footer class="sticky-footer">
     <div class="footer-inner">
       <button type="button" class="big-copy-btn btn-copywriting" id="btnCopyCopywriting">
@@ -1039,95 +1014,91 @@
       'use strict';
 
       /* ===== 1. 設定與字庫 ===== */
-      const STORAGE_KEY = 'abby_mobile_threads_settings_v2';
+      const STORAGE_KEY = 'abby_mobile_threads_settings_v3';
 
-      // 高退費風險紅線詞彙
+      // 退費紅線詞彙
       const REDLINE_WORDS = [
-        '速成', '神速', '保證', '一定會', '輕鬆學會',
-        '一個月流利', '快速變強', '馬上變好', '馬上見效',
-        '零壓力學會', '躺著學', '無痛', '包過', '穩過', '絕對'
+        '速成', '保證', '神速', '一個月流利', '輕鬆學會', '馬上流利',
+        '包過', '保證進步', '零壓力學會', '短期突破', '立刻變強', '不用努力'
       ];
 
-      // 依客群動態切換的提示範例與關鍵字
+      // 三大客群動態範例與關鍵字
       const AUDIENCE_DATA = {
         beginner: {
-          label: '零基礎成人（追求日常對話）',
-          keywords: '零基礎、不敢開口、日常英文、大人學英文、出國自由行',
+          label: '零基礎／日常對話',
+          keywords: '零基礎英文、開口說英文、日常對話、旅遊英文、克服英文恐懼',
           role: '例：餐飲業／行政人員／自由業',
-          pain: '例：出國自由行點餐只敢指菜單，遇到外國人問路就僵掉，買過課卻怕講錯不敢開麥克風...',
-          turn: '例：外師很有耐心等我查單字，不會打斷我糾正文法，用生活情境慢慢帶我敢開口...',
+          pain: '例：出國自由行點餐只敢指菜單，遇到外國人問路就僵掉，怕講錯不敢開麥克風...',
+          turn: '例：外師很有耐心等我組織句子，不會一直打斷我糾正文法，用生活情境慢慢帶我敢開口...',
           change: '例：持續上了 8 個月，上週去日本自由行終於敢自己問路點餐，現在跟外師聊 45 分鐘不緊張了...',
           limit: '例：前兩個月下班上課真的很累想放棄，而且課後沒複習真的會忘，沒有捷徑。'
         },
         executive: {
-          label: '高階主管／上班族（追求外派或高薪）',
+          label: '高階主管／上班族',
           keywords: '外商、外派、英文面試、商務英文、升遷加薪、跨國會議',
-          role: '例：科技業資深 PM／外商主管／工程師',
-          pain: '例：開跨國會議只要國外主管點名就腦袋空白，明明專案都是我做的卻像隱形人，還錯過外派機會...',
-          turn: '例：老師不會一直打斷挑文法，而是等我講完再給更道地的商務說法，還陪我模擬英文簡報 Q&A...',
-          change: '例：累積 10 個月後多益從 580 考到 790，順利通過外商面試拿到外派與調薪，開會敢主動發言了...',
-          limit: '例：下班還要上課真的很累好幾次想放棄，而且課後要自己複習筆記才有用，沒有捷徑。'
+          role: '例：科技業資深專案經理 (PM)／外商主管',
+          pain: '例：開跨國會議只要國外主管突然點名，我腦袋就一片空白，明明專案都是我做的卻像隱形人，還錯過外派機會...',
+          turn: '例：外師很有耐心，不會一直打斷我糾正文法，而是等我講完再給更道地的商務說法，後期還陪我模擬英文簡報 Q&A...',
+          change: '例：累積 10 個月後多益從 580 考到 790，上個月順利通過外商英文面試拿到外派與調薪，開會敢主動發言了...',
+          limit: '例：前兩個月下班還要上課真的很累好幾次想放棄，而且課後要自己複習筆記才有用，沒有捷徑。'
         },
         kids: {
-          label: '兒童／家長（父母想讓小孩跑得比別人前面）',
-          keywords: '兒童美語、雙語教育、小孩學英文、全美語環境、超前部署',
+          label: '兒童／家長',
+          keywords: '兒童英文、雙語教育、外師互動、自信開口、超前部署',
           role: '例：小三家長／小一男童媽媽',
           pain: '例：小孩之前在補習班坐不住、一提到英文課就哭鬧逃跑，很擔心他排斥英文又怕輸在起跑點...',
           turn: '例：前兩堂小孩躲鏡頭外，老師完全沒生氣，改用他最愛的寶可夢圖片跟遊戲破冰、因材施教...',
           change: '例：上了半年多，現在每週會自己搬椅子等外師上線，看卡通還會跟著唸出完整句子...',
-          limit: '例：前幾堂還是需要家長在旁邊陪著安撫，不可能一丟給平板小孩就自動專心，需要磨合期。'
+          limit: '例：前幾堂還是需要家長在旁邊陪著安撫，不可能丟給平板就自動專心，需要一段磨合期。'
         }
       };
 
-      /* ===== 2. 狀態 ===== */
+      /* ===== 2. 狀態管理 ===== */
       const state = {
         bonus: '3,000 ~ 6,000 元',
         audience: 'beginner',
+        tone: '熟客像朋友（輕鬆自然）',
         angle: '前後對比（成績/薪水/能力）',
-        mediaFormat: '圖片與影片皆可（請 AI 給最佳搭配建議）',
-        tone: '熟客像朋友',
-        aspect: '直式 9:16（Threads 推薦）',
-        structure: '2 段式：Before 結巴 ＋ After 流暢',
-        imageChips: new Set(),
+        mediaFormat: '圖片與影片皆可（AI 給建議）',
+        aspect: '直式 9:16',
+        subtitle: '中英雙語',
+        music: '職場質感 Lo-fi',
         previewTab: 'copywriting',
         redlineMatches: [],
         pendingCopyAction: null
       };
 
-      /* ===== 3. DOM 元素 ===== */
+      /* ===== 3. DOM 參照（嚴格對應唯一 ID） ===== */
       const el = {
         cardSettings: document.getElementById('cardSettings'),
         settingsArrow: document.getElementById('settingsArrow'),
         consultantName: document.getElementById('consultantName'),
         signupUrl: document.getElementById('signupUrl'),
         customBonusInput: document.getElementById('customBonusInput'),
+        bonusRule: document.getElementById('bonusRule'),
         newCustomerOffer: document.getElementById('newCustomerOffer'),
 
         studentName: document.getElementById('studentName'),
-        studentRole: document.getElementById('studentRole'),
         studentDemo: document.getElementById('studentDemo'),
+        studentRole: document.getElementById('studentRole'),
         studyDuration: document.getElementById('studyDuration'),
 
+        redlineBanner: document.getElementById('redlineBanner'),
+        redlineChips: document.getElementById('redlineChips'),
+        redlineMsg: document.getElementById('redlineMsg'),
         painPoint: document.getElementById('painPoint'),
         turningPoint: document.getElementById('turningPoint'),
         realChange: document.getElementById('realChange'),
         realLimit: document.getElementById('realLimit'),
         painTip: document.getElementById('painTip'),
-        turnTip: document.getElementById('turnTip'),
         changeTip: document.getElementById('changeTip'),
-
-        redlineBanner: document.getElementById('redlineBanner'),
-        redlineChips: document.getElementById('redlineChips'),
-        redlineMsg: document.getElementById('redlineMsg'),
 
         needStudentImages: document.getElementById('needStudentImages'),
         studentImageBox: document.getElementById('studentImageBox'),
-        otherImageInput: document.getElementById('otherImageInput'),
-        remindReturnLink: document.getElementById('remindReturnLink'),
-
-        autoSubtitles: document.getElementById('autoSubtitles'),
-        autoBlurPrivacy: document.getElementById('autoBlurPrivacy'),
+        studentImageDesc: document.getElementById('studentImageDesc'),
         videoMaterials: document.getElementById('videoMaterials'),
+        autoBlurPrivacy: document.getElementById('autoBlurPrivacy'),
+        remindReturnLink: document.getElementById('remindReturnLink'),
 
         cardPreview: document.getElementById('cardPreview'),
         previewArrow: document.getElementById('previewArrow'),
@@ -1150,6 +1121,21 @@
         toastTimer = setTimeout(() => el.toast.classList.remove('show'), 3000);
       }
 
+      function setActiveGroup(groupId, value) {
+        const group = document.getElementById(groupId);
+        if (!group) return;
+        group.querySelectorAll('[data-value]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.value === value);
+        });
+      }
+
+      function getBonusText() {
+        if (state.bonus === 'custom') {
+          return el.customBonusInput.value.trim() || '依當月推薦活動方案計算';
+        }
+        return state.bonus;
+      }
+
       function saveSettings() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -1157,6 +1143,7 @@
             signupUrl: el.signupUrl.value,
             bonus: state.bonus,
             customBonus: el.customBonusInput.value,
+            bonusRule: el.bonusRule.value,
             newCustomerOffer: el.newCustomerOffer.value
           }));
         } catch (e) { /* 忽略受限環境 */ }
@@ -1169,6 +1156,7 @@
             const data = JSON.parse(raw);
             if (data.consultantName) el.consultantName.value = data.consultantName;
             if (data.signupUrl) el.signupUrl.value = data.signupUrl;
+            if (data.bonusRule) el.bonusRule.value = data.bonusRule;
             if (data.newCustomerOffer) el.newCustomerOffer.value = data.newCustomerOffer;
             if (data.customBonus) el.customBonusInput.value = data.customBonus;
             if (data.bonus) {
@@ -1179,7 +1167,6 @@
           }
         } catch (e) { /* 忽略 */ }
 
-        // 若報名連結已填寫則預設收合，未填則展開提醒
         if (el.signupUrl.value.trim()) {
           el.cardSettings.classList.add('collapsed');
           el.settingsArrow.textContent = '展開 ▼';
@@ -1189,21 +1176,6 @@
         }
       }
 
-      function getBonusText() {
-        if (state.bonus === 'custom') {
-          return el.customBonusInput.value.trim() || '依當月推薦活動方案計算';
-        }
-        return state.bonus;
-      }
-
-      function setActiveGroup(groupId, value) {
-        const group = document.getElementById(groupId);
-        if (!group) return;
-        group.querySelectorAll('[data-value]').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.value === value);
-        });
-      }
-
       function applyPlaceholders() {
         const cfg = AUDIENCE_DATA[state.audience];
         el.studentRole.placeholder = cfg.role;
@@ -1211,26 +1183,6 @@
         el.turningPoint.placeholder = cfg.turn;
         el.realChange.placeholder = cfg.change;
         el.realLimit.placeholder = cfg.limit;
-      }
-
-      function getSelectedImages() {
-        const list = [];
-        state.imageChips.forEach(chip => {
-          if (chip === '其他') {
-            const custom = el.otherImageInput.value.trim();
-            list.push(custom || '其他對比圖片');
-          } else {
-            list.push(chip);
-          }
-        });
-        return list;
-      }
-
-      function getBonusText() {
-        if (state.bonus === 'custom') {
-          return el.customBonusInput.value.trim() || '依當期活動方案';
-        }
-        return state.bonus;
       }
 
       /* ===== 5. 即時防呆與紅線偵測 ===== */
@@ -1250,25 +1202,23 @@
         if (found.length > 0) {
           el.redlineBanner.classList.add('show');
           el.redlineChips.innerHTML = found.map(w => `<span class="redline-chip">${w}</span>`).join('');
-          el.redlineMsg.textContent = `偵測到高退費風險字眼：${found.join('、')}。誇大短期速成容易導致客人時間到要求退費，影響三年績效，建議改成描述真實累積過程！`;
+          el.redlineMsg.textContent = `偵測到高退費風險字眼：${found.join('、')}。誇大短期速成容易導致客人時間到要求退費，影響三年內業績，建議改成描述真實累積過程！`;
         } else {
           el.redlineBanner.classList.remove('show');
         }
-        // 未滿 10 字溫和提醒（痛點與真實改變）
-        const pLen = el.painPoint.value.trim().length;
-        const tLen = el.turningPoint.value.trim().length;
-        const cLen = el.realChange.value.trim().length;
 
+        const pLen = el.painPoint.value.trim().length;
+        const cLen = el.realChange.value.trim().length;
         el.painTip.classList.toggle('show', pLen > 0 && pLen < 10);
-        el.turnTip.classList.toggle('show', tLen > 0 && tLen < 8);
         el.changeTip.classList.toggle('show', cLen > 0 && cLen < 10);
       }
 
-      /* ===== 6. 產出指令 A：完整獨立文案指令（內建所有規則） ===== */
+      /* ===== 6. 產出指令 A：完整獨立文案指令 ===== */
       function buildCopywritingPrompt() {
         const consultant = el.consultantName.value.trim() || 'Abby';
         const signupUrl = el.signupUrl.value.trim() || '【請於發文前補上專屬報名連結】';
         const bonusText = getBonusText();
+        const bonusRule = el.bonusRule.value.trim() || '朋友透過連結報名、上完 Demo 課並正式購課後，分享者通知 TutorABC 即可領取獎金';
         const offer = el.newCustomerOffer.value.trim() || `截圖分享並指名找 ${consultant}，額外送課程＋現金折扣`;
         const aud = AUDIENCE_DATA[state.audience];
 
@@ -1281,32 +1231,30 @@
         const turn = el.turningPoint.value.trim() || '（待補）';
         const change = el.realChange.value.trim() || '（待補）';
         const limit = el.realLimit.value.trim() || '（未填寫，請保持務實語氣，切勿誇大輕鬆速成）';
-
-        const needImg = el.needStudentImages.checked;
-        const imgList = getSelectedImages();
-        const remindReturn = el.remindReturnLink.checked;
+        const materials = el.videoMaterials.value.trim() || '（依顧問手邊上課錄影或紀錄截圖搭配）';
 
         let msg1Extra = '';
-        if (needImg) {
-          const imgNames = imgList.length ? imgList.join('、') : '前後對比圖';
-          msg1Extra += `\n- **【必寫：學員自備圖提醒】**：請親切提醒學員，發文時麻煩一起附上「**${imgNames}**」，並貼心提醒把全名、准考證號等個資打碼或裁切。`;
+        if (el.needStudentImages.checked) {
+          const imgDesc = el.studentImageDesc.value.trim() || '前後對比圖';
+          msg1Extra += `\n- **【必寫提醒：學員自備對比圖】**：請親切提醒學員，發文時麻煩額外準備並附上「**${imgDesc}**」，並貼心提醒將全名、准考證號等個資打碼或裁切。`;
         }
-        if (remindReturn) {
-          msg1Extra += `\n- **【必寫：回傳貼文連結提醒】**：請在私訊結尾提醒學員：「發文後記得把 Threads 貼文分享連結回傳給我喔！這樣我才能幫你登記獎金資格，有朋友截圖來找我也能第一時間確認～」`;
+        if (el.remindReturnLink.checked) {
+          msg1Extra += `\n- **【必寫提醒：回傳貼文連結】**：請在私訊結尾提醒學員：「發文後記得把 Threads 貼文分享連結回傳給我喔！這樣我才能幫你登記獎金資格，有朋友截圖來找我也能第一時間確認～」`;
         }
 
         return `你是一位專精於台灣 Threads 社群經營與高信任度口碑轉介紹的文案專家。
-請根據以下【絕對規則】與【真實學員資料】，為 TutorABC 課程顧問 **${consultant}** 產出可直接複製使用的文案與視覺建議。
+請嚴格遵守以下【Threads 經營心法與防退費紅線】，根據【真實學員資料】，為 TutorABC 課程顧問 **${consultant}** 產出 3 份可直接使用的內容。
 
-### 【一、絕對不可觸犯的紅線與 Threads 寫作原則】
-1. **嚴禁渲染短期速成（防退費紅線）**：絕對不可寫「一個月流利、速成、保證進步、輕鬆學會」等誇大字眼。進步必須建立在真實上課時間與累積上，否則會造成新客退費並影響顧問三年績效。
-2. **像跟朋友聊天**：使用自然台灣口語、短句換行留白、無業配廣告感；**一篇只講一件事**，聚焦單一轉變。
-3. **坦白真實困難與限制**：自然融入學員遇過的累、想放棄或需要配合複習的地方，反而最能建立 Threads 讀者信任。
-4. **單一 CTA 與專屬福利**：結尾自然帶出「受益良多」，並明確引導點擊報名連結＋「${offer}」。
+### 【一、絕對紅線與 Threads 寫作心法】
+1. **嚴禁誇大短期速成（防三年退費紅線）**：絕對不可寫「一個月流利、速成、保證進步、輕鬆學會、包過」等字眼。進步必須建立在真實上課累積上，避免新客預期落差退費。
+2. **真實口語、一篇只講一件事**：像跟朋友聊天一樣自然分段留白，開頭前兩行用具體痛點或反直覺鉤子吸引停留，聚焦單一核心轉變。
+3. **坦白缺點與學習限制**：自然帶出過程中遇過的累、想放棄或需要課後複習等真實限制，最能建立 Threads 讀者信任。
+4. **單一 CTA 與專屬福利**：結尾自然帶出覺得「受益良多」，並提供唯一報名連結與指名優惠。
 
-### 【二、活動與學員真實資料】
+### 【二、活動與真實學員資料】
 - 課程顧問：${consultant}
-- 分享者推薦獎金：**${bonusText}**（規則：朋友透過連結報名、上完 Demo 課並正式購課後，分享者通知 TutorABC 即可領取獎金）
+- 分享者推薦獎金：**${bonusText}**
+- 獎金領取規則：${bonusRule}
 - 新客指名優惠：${offer}
 - 專屬試聽報名連結：${signupUrl}
 - 目標客群：${aud.label}（請自然融入關鍵字：${aud.keywords}）
@@ -1314,10 +1262,11 @@
 - 實際上課累積：${duration}
 - 本次主打切角：${state.angle}
 - 預計搭配形式：${state.mediaFormat}
-- 原本的痛點／卡關點：${pain}
+- 顧問手邊錄影素材簡述：${materials}
+- 上課前的具體痛點／卡關點：${pain}
 - 關鍵轉折／老師怎麼幫的：${turn}
 - 現在的真實改變與收穫：${change}
-- 遇過的真實困難或限制：${limit}
+- 真實遇過的困難或學習限制：${limit}
 
 ---
 
@@ -1325,17 +1274,17 @@
 
 #### 產出 1：${consultant} 傳給學員的「邀約與獎金說明私訊」
 - 語氣設定：**${state.tone}**，真誠不給壓力，先肯定學員最近的成長與感謝信任。
-- 清楚說明雙贏誘因：分享者可領 **${bonusText}** 獎金；朋友截圖指名找 ${consultant} 可拿額外送課＋現金折扣。
-- **降低門檻話術**：說明「貼文文案（兩個版本）跟視覺素材／20 秒精華影片我都幫你準備好了，你看過沒問題直接複製貼上就好！」。${msg1Extra}
+- 清楚說明雙贏誘因：分享者可領 **${bonusText}**（規則：${bonusRule}）；朋友截圖分享並指名找 ${consultant} 可享額外送課＋現金折扣。
+- **降低門檻話術**：說明「貼文文案（兩個版本）跟 20 秒精華影片我都先幫你準備好了，你看過沒問題直接複製貼上就好！」。${msg1Extra}
 
 #### 產出 2：給學員直接發在 Threads 的「口碑分享貼文」（請提供 2 個不同開頭切角版本）
 - 以學員第一人稱口吻撰寫，字數控制在 **250～420 字**，善用換行留白。
 - 版本 A 走「具體痛點情境開頭」、版本 B 走「反直覺／坦白沒捷徑開頭」。
-- 嚴守不誇大速成紅線，結尾自然帶出「受益良多」，並附上唯一報名連結（${signupUrl}）與「${offer}」提醒。
+- 結尾自然帶出「受益良多」，並附上唯一報名連結（${signupUrl}）與「${offer}」提醒。
 
-#### 產出 3：視覺搭配建議與 20 秒短影片分鏡表
-- 根據「${state.mediaFormat}」給予最佳圖影搭配建議。
-- 提供簡明 **20 秒短影片分鏡表**（0–3 秒鉤子、4–15 秒核心對比／互動、16–20 秒收尾引導與畫面壓字），方便顧問或學員快速對照。`;
+#### 產出 3：20 秒短影片分鏡表
+- 根據「${state.mediaFormat}」與素材簡述，給予最佳圖影搭配建議。
+- 提供 **20 秒短影片分鏡表**（0–3 秒開頭鉤子、4–15 秒核心對比／互動精華、16–20 秒收尾引導與畫面壓字），方便顧問或學員快速對照。`;
       }
 
       /* ===== 7. 產出指令 B：獨立 20 秒 AI 剪輯指令 ===== */
@@ -1347,35 +1296,29 @@
         const pain = el.painPoint.value.trim() || '原本不敢開口講英文';
         const change = el.realChange.value.trim() || '現在能自信跟外師順暢對話';
         const materials = el.videoMaterials.value.trim() || '（依上傳的視訊上課錄影片段自動挑選最自然精華）';
-        const subText = el.autoSubtitles.checked ? '是，請自動生成清晰的中英雙語字幕，重點字詞可加粗強調' : '否，僅需保留大字標題即可';
-        const blurText = el.autoBlurPrivacy.checked ? '是，請務必自動偵測並模糊打碼畫面中的學員全名、帳號與個資介面' : '畫面已無敏感個資';
+        const blurText = el.autoBlurPrivacy.checked
+          ? '是，請務必自動偵測並模糊打碼畫面中的學員全名、帳號與個資介面'
+          : '畫面已無敏感個資';
 
-        const structureGuide = state.structure.includes('2 段式')
-          ? `1. **0–3 秒（痛點鉤子）**：擷取 Before 片段中最明顯停頓、結巴或緊張的 3 秒，保留真實原音，先不加配樂。上方壓大字點出痛點（參考：「${pain.slice(0, 24)}...」）。
-2. **4–9 秒（真實累積轉折）**：接續 Before 片段 4 秒後用俐落轉場切換，畫面加上時間進度字卡「${duration}｜沒捷徑，但撐下來了」，破除速成誤解。
-3. **10–16 秒（After 反差高潮）**：切入 After 片段中學員最流暢、表情最自信的 6 秒精華，保留原音，呈現真實改變（參考：「${change.slice(0, 26)}...」）。
-4. **17–20 秒（收尾引導）**：定格在學員自然微笑畫面並加微暗遮罩，顯示收尾字卡：「學英文沒捷徑，但找對環境差很多」與小字「${offer}」。`
-          : `1. **0–3 秒（吸睛鉤子）**：直接切入上課互動最生動或老師化解狀況的瞬間，保留原音，上方壓大字點出原本痛點（參考：「${pain.slice(0, 24)}...」）。
-2. **4–15 秒（核心互動精華）**：完整呈現外師因材施教引導、學員自然開口回應的 12 秒真實互動，搭配「${duration}」時間標籤。
-3. **16–20 秒（收尾引導）**：畫面微暗定格，壓上收尾字卡：「真實累積，真的受益良多」與小字「${offer}」。`;
+        return `請幫我將上傳的 TutorABC 視訊上課錄影，剪輯成一支 **約 20 秒**、風格「真實、自然、不誇張」的短影片，適合發佈在 Threads。
 
-        return `請幫我將上傳的 TutorABC 視訊上課錄影，剪輯成一支 **約 20 秒**、風格「真實、自然、不浮誇」的短影片，適合發佈在 Threads。
-
-### 【剪輯基本規格】
+### 【剪輯參數與規格】
 - 目標受眾：${aud.label}
 - 主打切角：${state.angle}
 - 影片比例：**${state.aspect}**（若原片為橫式，請自動裁切或上下分割排版，確保手機觀看清晰）
-- 素材結構：**${state.structure}**
-- 自動字幕：${subText}
+- 字幕設定：**${state.subtitle}**
+- 配樂風格：**${state.music}**（音量壓在 15% 以下，絕對不可蓋過學員講英文的真實原音）
 - 隱私打碼：${blurText}
-- 手邊錄影素材說明：${materials}
+- 素材內容說明：${materials}
 
 ### 【20 秒分鏡與節奏指令】
-${structureGuide}
+1. **0–3 秒（痛點鉤子）**：擷取初期最明顯停頓、緊張或卡關的 3 秒精華，保留真實原音，先不加配樂。畫面中上方壓大字點出痛點（參考：「${pain.slice(0, 24)}...」）。
+2. **4–9 秒（真實累積轉折）**：接續過程片段約 4 秒後用俐落轉場切換，畫面加上時間進度字卡「${duration}｜沒捷徑，但撐下來了」，破除速成誤解。
+3. **10–16 秒（能力反差高潮）**：切入後期學員最流暢、表情最自信的 6 秒精華，保留原音並呈現真實改變（參考：「${change.slice(0, 26)}...」），此時淡入「${state.music}」背景配樂。
+4. **17–20 秒（收尾引導）**：定格在學員自然微笑畫面並加微暗遮罩，置中顯示：「學英文沒捷徑，但找對環境差很多」與小字「${offer}」。
 
-### 【聲音與字體風格】
-- 背景音樂：前半段保留真實人聲不加音樂，後半段加入輕快有質感的現代 Lo-fi 純音樂，音量壓在 15% 以下，絕對不可蓋過學員講英文的真實原音。
-- 字體樣式：使用乾淨俐落的無襯線黑體（白字黑邊或簡約半透明底），避免花俏綜藝字，呈現真實口碑分享感。`;
+### 【字體風格】
+- 使用乾淨俐落的無襯線黑體（白字黑邊或簡約半透明底），避免浮誇綜藝特效字，呈現真實口碑分享質感。`;
       }
 
       function updateAll() {
@@ -1385,7 +1328,7 @@ ${structureGuide}
           : buildVideoPrompt();
       }
 
-      /* ===== 8. 穩定手機複製邏輯（Clipboard API + execCommand 雙保險） ===== */
+      /* ===== 8. 穩定手機複製邏輯（Clipboard API + execCommand Fallback） ===== */
       function copyTextRobust(text, successMsg) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => {
@@ -1422,13 +1365,12 @@ ${structureGuide}
           ? '✅ 已複製文案指令！請直接貼到 Gemini 或 ChatGPT'
           : '✅ 已複製 AI 剪輯指令！請直接貼到剪映／CapCut AI';
 
-        // 若有退費紅線字眼或文案必填缺漏／字數過少（<10字），先跳出溫和確認框
         const warnings = [];
         if (state.redlineMatches.length > 0) {
           warnings.push(`• 偵測到高退費風險字眼：<strong>${state.redlineMatches.join('、')}</strong>`);
         }
         if (isCopywriting && (el.painPoint.value.trim().length < 10 || el.realChange.value.trim().length < 10)) {
-          warnings.push('• 「原本痛點」或「現在的真實改變」字數過少（未滿 10 字），建議補充具體事件，AI 寫出來才不會太像業配文');
+          warnings.push('• 「上課前痛點」或「現在的真實改變」未滿 10 字，建議補充具體事件，AI 寫出來才不會像業配文');
         }
 
         if (warnings.length > 0) {
@@ -1441,22 +1383,26 @@ ${structureGuide}
         }
       }
 
-      /* ===== 9. 載入 Kevin 範例 & 下載乾淨空白 HTML ===== */
+      /* ===== 9. 載入範例、清空學員資料、重設固定設定 ===== */
       function loadKevinSample() {
         state.audience = 'executive';
         setActiveGroup('audienceGroup', 'executive');
         applyPlaceholders();
 
-        state.angle = '前後對比（成績/薪水/能力）';
-        setActiveGroup('angleGroup', state.angle);
-
         state.tone = '熟客像朋友（輕鬆自然）';
         setActiveGroup('toneGroup', state.tone);
 
+        state.angle = '前後對比（成績/薪水/能力）';
+        setActiveGroup('angleGroup', state.angle);
+
+        state.mediaFormat = '圖片與影片皆可（AI 給建議）';
+        setActiveGroup('mediaFormatGroup', state.mediaFormat);
+
         el.studentName.value = 'Kevin';
-        el.studentRole.value = '科技業資深專案經理 (PM)';
         el.studentDemo.value = '34歲 男';
+        el.studentRole.value = '科技業資深專案經理 (PM)';
         el.studyDuration.value = '上了 10 個月、每週 2 堂（共約 80 堂）';
+
         el.painPoint.value = '之前開跨國會議只要國外主管突然點名，我腦袋就一片空白，怕文法錯不敢開口，明明專案都是我做的卻像隱形人，還錯過一次外派機會。';
         el.turningPoint.value = '外師很有耐心，不會一直打斷我糾正文法，而是等我講完再給更道地的商務說法，後期還陪我模擬英文簡報 Q&A。';
         el.realChange.value = '持續累積 10 個月後，多益從 580 分考到 790 分，上個月順利通過外商面試拿到外派與調薪，現在開會敢主動表達意見了！';
@@ -1464,60 +1410,51 @@ ${structureGuide}
 
         el.needStudentImages.checked = true;
         el.studentImageBox.classList.remove('hidden');
-        state.imageChips.clear();
-        state.imageChips.add('多益／檢定成績單');
-        document.querySelectorAll('#imageChipsGroup [data-chip]').forEach(btn => {
-          btn.classList.toggle('active', state.imageChips.has(btn.dataset.chip));
-        });
-        el.otherImageInput.classList.add('hidden');
-
+        el.studentImageDesc.value = '多益 580 → 790 成績前後對比圖';
         el.videoMaterials.value = '第 2 堂結巴停頓 15 秒，第 75 堂順暢討論簡報策略 25 秒';
+        el.autoBlurPrivacy.checked = true;
         el.remindReturnLink.checked = true;
 
         updateAll();
-        showToast('💡 已載入 Kevin 實戰範例！可以直接點下方按鈕複製測試');
+        showToast('💡 已載入 Kevin 實戰範例！');
       }
 
       function clearStudentData() {
-        // 清空本次學員所有文字欄位（保留 Card 0 顧問固定設定）
         [
-          el.studentName, el.studentRole, el.studentDemo, el.studyDuration,
+          el.studentName, el.studentDemo, el.studentRole, el.studyDuration,
           el.painPoint, el.turningPoint, el.realChange, el.realLimit,
-          el.otherImageInput, el.videoMaterials
+          el.studentImageDesc, el.videoMaterials
         ].forEach(inp => { inp.value = ''; });
 
-        // 重置學員與素材選項為預設值
         state.audience = 'beginner';
         setActiveGroup('audienceGroup', 'beginner');
         applyPlaceholders();
 
+        state.tone = '熟客像朋友（輕鬆自然）';
+        setActiveGroup('toneGroup', state.tone);
+
         state.angle = '前後對比（成績/薪水/能力）';
         setActiveGroup('angleGroup', state.angle);
 
-        state.mediaFormat = '圖片與影片皆可（請 AI 給最佳搭配建議）';
+        state.mediaFormat = '圖片與影片皆可（AI 給建議）';
         setActiveGroup('mediaFormatGroup', state.mediaFormat);
 
-        state.tone = '熟客像朋友';
-        setActiveGroup('toneGroup', state.tone);
-
-        state.aspect = '直式 9:16（Threads 推薦）';
+        state.aspect = '直式 9:16';
         setActiveGroup('aspectGroup', state.aspect);
 
-        state.structure = '2 段式：Before 結巴 ＋ After 流暢';
-        setActiveGroup('structureGroup', state.structure);
+        state.subtitle = '中英雙語';
+        setActiveGroup('subtitleGroup', state.subtitle);
+
+        state.music = '職場質感 Lo-fi';
+        setActiveGroup('musicGroup', state.music);
 
         el.needStudentImages.checked = false;
         el.studentImageBox.classList.add('hidden');
-        state.imageChips.clear();
-        document.querySelectorAll('#imageChipsGroup [data-chip]').forEach(btn => btn.classList.remove('active'));
-        el.otherImageInput.classList.add('hidden');
-
-        el.remindReturnLink.checked = true;
-        el.autoSubtitles.checked = true;
         el.autoBlurPrivacy.checked = true;
+        el.remindReturnLink.checked = true;
 
         updateAll();
-        showToast('🗑️ 已清空學員資料（已保留顧問固定設定）');
+        showToast('🗑️ 已清空學員資料（保留顧問固定設定）');
       }
 
       function resetFixedSettings() {
@@ -1528,13 +1465,13 @@ ${structureGuide}
         el.customBonusInput.classList.add('hidden');
         state.bonus = '3,000 ~ 6,000 元';
         setActiveGroup('bonusGroup', state.bonus);
+        el.bonusRule.value = '朋友透過連結報名、上完 Demo 課並正式購課後，分享者通知 TutorABC 即可領取獎金';
         el.newCustomerOffer.value = '截圖分享並指名找 Abby，額外送課程＋現金折扣';
         updateAll();
         showToast('🔄 已重設顧問固定設定為預設值');
       }
 
       /* ===== 10. 事件綁定 ===== */
-      // 收合 Card 0 與預覽區
       document.getElementById('toggleSettings').addEventListener('click', () => {
         const collapsed = el.cardSettings.classList.toggle('collapsed');
         el.settingsArrow.textContent = collapsed ? '展開 ▼' : '收合 ▲';
@@ -1546,8 +1483,7 @@ ${structureGuide}
         if (!collapsed) updateAll();
       });
 
-      // 固定設定自動記憶
-      [el.consultantName, el.signupUrl, el.customBonusInput, el.newCustomerOffer].forEach(inp => {
+      [el.consultantName, el.signupUrl, el.customBonusInput, el.bonusRule, el.newCustomerOffer].forEach(inp => {
         inp.addEventListener('input', () => { saveSettings(); updateAll(); });
       });
 
@@ -1563,7 +1499,6 @@ ${structureGuide}
 
       document.getElementById('btnResetFixedSettings').addEventListener('click', resetFixedSettings);
 
-      // 客群切換
       document.getElementById('audienceGroup').addEventListener('click', e => {
         const btn = e.target.closest('[data-value]');
         if (!btn) return;
@@ -1573,7 +1508,6 @@ ${structureGuide}
         updateAll();
       });
 
-      // 切角、語氣、影片比例、素材結構
       function bindPillGroup(id, key) {
         document.getElementById(id).addEventListener('click', e => {
           const btn = e.target.closest('[data-value]');
@@ -1583,45 +1517,28 @@ ${structureGuide}
           updateAll();
         });
       }
+      bindPillGroup('toneGroup', 'tone');
       bindPillGroup('angleGroup', 'angle');
       bindPillGroup('mediaFormatGroup', 'mediaFormat');
-      bindPillGroup('toneGroup', 'tone');
       bindPillGroup('aspectGroup', 'aspect');
-      bindPillGroup('structureGroup', 'structure');
+      bindPillGroup('subtitleGroup', 'subtitle');
+      bindPillGroup('musicGroup', 'music');
 
-      // 學員自備圖切換
       el.needStudentImages.addEventListener('change', () => {
         el.studentImageBox.classList.toggle('hidden', !el.needStudentImages.checked);
         updateAll();
       });
 
-      document.getElementById('imageChipsGroup').addEventListener('click', e => {
-        const btn = e.target.closest('[data-chip]');
-        if (!btn) return;
-        const chip = btn.dataset.chip;
-        if (state.imageChips.has(chip)) {
-          state.imageChips.delete(chip);
-          btn.classList.remove('active');
-        } else {
-          state.imageChips.add(chip);
-          btn.classList.add('active');
-        }
-        el.otherImageInput.classList.toggle('hidden', !state.imageChips.has('其他'));
-        updateAll();
-      });
-
-      // 監聽所有輸入框
       [
-        el.studentName, el.studentRole, el.studentDemo, el.studyDuration,
+        el.studentName, el.studentDemo, el.studentRole, el.studyDuration,
         el.painPoint, el.turningPoint, el.realChange, el.realLimit,
-        el.otherImageInput, el.videoMaterials
+        el.studentImageDesc, el.videoMaterials
       ].forEach(inp => inp.addEventListener('input', updateAll));
 
-      [el.remindReturnLink, el.autoSubtitles, el.autoBlurPrivacy].forEach(chk => {
+      [el.autoBlurPrivacy, el.remindReturnLink].forEach(chk => {
         chk.addEventListener('change', updateAll);
       });
 
-      // 預覽區 Tab 切換
       document.getElementById('previewTabs').addEventListener('click', e => {
         const tab = e.target.closest('[data-tab]');
         if (!tab) return;
@@ -1632,13 +1549,11 @@ ${structureGuide}
         updateAll();
       });
 
-      // 頂部與底部主要按鈕
       document.getElementById('btnLoadSample').addEventListener('click', loadKevinSample);
       document.getElementById('btnClearStudent').addEventListener('click', clearStudentData);
       document.getElementById('btnCopyCopywriting').addEventListener('click', () => triggerCopy('copywriting'));
       document.getElementById('btnCopyVideo').addEventListener('click', () => triggerCopy('video'));
 
-      // Modal 按鈕
       el.modalBackBtn.addEventListener('click', () => el.guardModal.classList.remove('show'));
       el.modalProceedBtn.addEventListener('click', () => {
         el.guardModal.classList.remove('show');
